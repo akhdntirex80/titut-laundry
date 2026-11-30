@@ -10,23 +10,34 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-slate-800 antialiased">
+<body class="bg-[#F8FAFC] text-slate-800 antialiased overflow-x-hidden">
 
-  <div class="min-h-screen flex">
-    <!-- SIDEBAR -->
-    <aside class="w-64 bg-white border-r border-slate-200/80 flex flex-col justify-between fixed inset-y-0 left-0 z-30">
+  <div class="min-h-screen flex relative">
+    <!-- OVERLAY BACKDROP MOBILE -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+    <!-- SIDEBAR (Slide-in di Mobile, Fixed di Desktop) -->
+    <aside id="appSidebar" class="w-64 bg-white border-r border-slate-200/80 flex flex-col justify-between fixed inset-y-0 left-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
       <div>
-        <div class="p-6 pb-4">
-          <h1 class="text-lg font-bold text-sky-700 leading-tight">Putra<br>Laundry</h1>
-          <p class="text-[11px] font-medium text-slate-400 mt-0.5">POS & Management</p>
+        <div class="p-6 pb-4 flex items-start justify-between">
+          <div>
+            <h1 class="text-lg font-bold text-sky-700 leading-tight">Putra<br>Laundry</h1>
+            <p class="text-[11px] font-medium text-slate-400 mt-0.5">POS & Management</p>
+          </div>
+          <!-- Tombol Tutup Sidebar di Mobile -->
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            ✕
+          </button>
+        </div>
 
-          <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200/70 text-[11px] font-semibold text-amber-800">
+        <div class="px-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200/70 text-[11px] font-semibold text-amber-800">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
             Outlet: Cabang Utama
           </div>
         </div>
 
-        <nav class="px-3 space-y-1 mt-2">
+        <nav class="px-3 space-y-1 mt-4">
           <p class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Menu Utama</p>
           
           <a href="{{ url_for('dashboard') }}" 
@@ -66,28 +77,35 @@
     </aside>
 
     <!-- MAIN WRAPPER -->
-    <div class="flex-1 ml-64 flex flex-col min-h-screen">
+    <div class="flex-1 lg:ml-64 flex flex-col min-h-screen w-full min-w-0">
       <!-- TOPBAR -->
-      <header class="h-16 bg-white border-b border-slate-200/80 px-8 flex items-center justify-between sticky top-0 z-20">
-        <div class="flex items-center gap-3">
-          <div class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-600 flex items-center gap-2">
-            <span>🕒</span> Shift Aktif: <strong>{{ session.get('nama', 'User') }}</strong>
+      <header class="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-2.5">
+          <!-- Tombol Hamburger Mobile -->
+          <button type="button" onclick="toggleSidebar()" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 active:scale-95 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] sm:text-xs font-medium text-slate-600 flex items-center gap-1.5 sm:gap-2 truncate max-w-[170px] sm:max-w-none">
+            <span>🕒</span> <span class="hidden sm:inline">Shift Aktif:</span> <strong class="truncate">{{ session.get('nama', 'User') }}</strong>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3">
           <div class="text-right">
-            <p class="text-xs font-bold text-slate-800">{{ session.get('nama', 'Pengguna') }}</p>
+            <p class="text-xs font-bold text-slate-800 max-w-[100px] sm:max-w-none truncate">{{ session.get('nama', 'Pengguna') }}</p>
             <p class="text-[11px] text-emerald-600 font-medium capitalize">● {{ session.get('role', 'Staff') }}</p>
           </div>
-          <div class="w-9 h-9 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold uppercase">
+          <div class="w-9 h-9 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold uppercase shrink-0">
             {{ (session.get('nama', 'PL'))[:2] }}
           </div>
         </div>
       </header>
 
       <!-- KONTEN HALAMAN -->
-      <main class="p-8 flex-1">
+      <main class="p-4 sm:p-6 lg:p-8 flex-1 w-full max-w-full overflow-x-hidden">
         {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}
             <div class="mb-5 space-y-2">
@@ -106,11 +124,19 @@
       </main>
     </div>
   </div>
-<!-- GSAP + ScrollTrigger CDN -->
+
+  <!-- GSAP + ScrollTrigger CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById("appSidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      sidebar.classList.toggle("-translate-x-full");
+      overlay.classList.toggle("hidden");
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       gsap.registerPlugin(ScrollTrigger);
 
