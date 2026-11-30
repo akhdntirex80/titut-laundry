@@ -1,4 +1,5 @@
 """Putra Laundry - Sistem Informasi Manajemen Laundry (Flask)."""
+import math
 from functools import wraps
 
 from flask import (Flask, abort, flash, redirect, render_template, request,
@@ -148,7 +149,7 @@ def layanan_tambah():
             nama = request.form["nama_layanan"].strip()
             tarif = float(request.form["tarif_per_kg"])
             jam = int(request.form["estimasi_jam"])
-            if not nama or tarif < 0 or jam < 0:
+            if not nama or not math.isfinite(tarif) or tarif < 0 or jam < 0:
                 raise ValueError
         except (KeyError, ValueError):
             flash("Isi nama, tarif, dan estimasi jam dengan benar.", "danger")
@@ -171,7 +172,7 @@ def layanan_ubah(lid):
             nama = request.form["nama_layanan"].strip()
             tarif = float(request.form["tarif_per_kg"])
             jam = int(request.form["estimasi_jam"])
-            if not nama or tarif < 0 or jam < 0:
+            if not nama or not math.isfinite(tarif) or tarif < 0 or jam < 0:
                 raise ValueError
         except (KeyError, ValueError):
             flash("Isi nama, tarif, dan estimasi jam dengan benar.", "danger")

@@ -35,7 +35,7 @@
     </div>
     <p class="text-xs font-medium text-slate-500 capitalize">{{ key.replace('_', ' ') }}</p>
     <p class="text-xl font-bold text-slate-800 mt-1">
-      {{ (val | rupiah) if ('pendapatan' in key or 'omzet' in key or 'piutang' in key or 'kas' in key or 'total_rp' in key) else val }}
+      {{ (val | rupiah) if ('pemasukan' in key or 'pendapatan' in key or 'omzet' in key or 'piutang' in key or 'kas' in key or 'total_rp' in key) else val }}
     </p>
   </div>
   {% endfor %}

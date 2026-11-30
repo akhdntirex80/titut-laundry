@@ -14,7 +14,11 @@ titut_laundry/
 ```
 
 ## Langkah setup (Windows, PowerShell)
-1. Nyalakan **MySQL** di XAMPP, impor `putra_laundry_import.sql` lewat phpMyAdmin.
+1. Nyalakan **MySQL** di XAMPP. Buat database + tabel + trigger + view + data awal:
+   ```
+   python setup_db.py            # atau impor database/putra_laundry_import.sql lewat phpMyAdmin
+   ```
+   (`python setup_db.py --reset` menghapus database lama lalu membuat ulang dari nol.)
 2. Buka folder ini di terminal:
    ```
    cd D:\titut_laundry
@@ -37,6 +41,13 @@ Jika password MySQL root Anda tidak kosong, ubah `DB_CONFIG` di `config.py`.
 - Dashboard owner, antrean pekerjaan, reminder cucian selesai (US-13, US-08, US-10)
 - Kelola pelanggan (US-02)
 - Kelola layanan & tarif, khusus owner (US-03)
+
+## Testing
+```
+pip install -r requirements-dev.txt
+python -m pytest          # atau: pytest
+```
+Test butuh MySQL/MariaDB yang hidup; memakai database terpisah `putra_laundry_test` (dibuat & dihapus otomatis).
 
 ## Berikutnya (query-nya ada di putra_laundry_queries.sql)
 Transaksi baru + nota, update status, pembayaran, laporan, rekap keuangan.
