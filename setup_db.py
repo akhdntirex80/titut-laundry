@@ -64,8 +64,11 @@ def split_statements(text):
         yield rest
 
 
-def jalankan_sql(conn, sql_file):
+def jalankan_sql(conn, sql_file, nama_db=None):
     text = sql_file.read_text(encoding="utf-8")
+    if nama_db:
+        # file SQL memakai nama 'putra_laundry'; ganti dengan nama DB dari konfigurasi
+        text = text.replace("putra_laundry", nama_db)
     cur = conn.cursor()
     jumlah = 0
     for stmt in split_statements(text):
@@ -83,9 +86,9 @@ def jalankan_sql(conn, sql_file):
     return jumlah
 
 
-def isi_password(conn, username, password):
+def isi_password(conn, username, password, nama_db="putra_laundry"):
     cur = conn.cursor()
-    cur.execute("UPDATE putra_laundry.users SET password_hash = %s WHERE username = %s",
+    cur.execute(f"UPDATE `{nama_db}`.users SET password_hash = %s WHERE username = %s",
                 (generate_password_hash(password), username))
     conn.commit()
     cur.close()
@@ -115,14 +118,14 @@ def main():
         cur.close()
 
     print(f"Membaca {sql_file} ...")
-    n = jalankan_sql(conn, sql_file)
+    n = jalankan_sql(conn, sql_file, nama_db=nama_db)
     print(f"Selesai: {n} pernyataan SQL dijalankan. Database '{nama_db}' siap.")
 
     print("\nIsi password login (kosongkan lalu Enter untuk melewati):")
     for username in ("owner", "pegawai1"):
         pw = getpass.getpass(f"  Password untuk {username}: ")
         if pw:
-            isi_password(conn, username, pw)
+            isi_password(conn, username, pw, nama_db=nama_db)
             print(f"  -> password {username} disimpan.")
     conn.close()
     print("\nSelanjutnya: python app.py lalu buka http://localhost:5000")
